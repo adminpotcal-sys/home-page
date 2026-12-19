@@ -1,0 +1,14 @@
+POTCAL.ai website credits
+
+Photos, from Unsplash (https://unsplash.com):
+- EqualStock (@equalstock): cooperative bank staff member
+- Rupinder Singh (@singhrupinder): two women with phones (hero)
+- Ashwini Chaudhary (Monty) (@suicide_chewbacca): family (hero)
+- Nilanka Kariyawasam (@nilankakariyawasam): young family (customers)
+- Usha Kiran (@theushakiran): people waiting (problem section)
+
+Illustrations: ManyPixels (https://www.manypixels.co/gallery). Check the ManyPixels licence before launch.
+Fonts: Fraunces, Inter and Space Mono, SIL Open Font License, hosted on this site.
+Logo: POTCAL (supplied by the owner).
+
+The same credits appear in the website footer.
