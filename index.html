@@ -263,7 +263,7 @@ input:focus,select:focus,textarea:focus{outline:0;background:#fff;border-color:v
 input[aria-invalid=true]{border-color:#b3261e}
 textarea{min-height:130px;resize:vertical}
 .ok{display:none;padding:14px;border-radius:14px;background:#dff5ea;color:#0a5c40;font-weight:600}
-.ok.show{display:block}
+.ok.show{display:block}.ok[hidden]{display:none!important}
 
 .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:var(--mid)}
 
@@ -651,7 +651,7 @@ footer.site{padding:0!important}
 
 <section class="video" id="video">
   <div class="wrap">
-    <div class="vid-real rv"><video controls preload="metadata" playsinline poster="video-poster.jpg" aria-label="POTCAL.ai explainer: the customer, collector and bank flow"><source src="potcal-explainer.mp4" type="video/mp4">Your browser cannot play this video. <a href="potcal-explainer.mp4">Download the video</a>.</video></div>
+    <div class="vid-real rv"><video controls preload="metadata" playsinline poster="video-poster.jpg" aria-label="POTCAL.ai explainer: the customer, collector and bank flow"><source src="potcal-explainer.mp4" type="video/mp4"><img src="video-poster.jpg" alt="POTCAL.ai explainer video" style="width:100%;height:100%;object-fit:cover"></video></div>
   </div>
 </section>
 
@@ -821,8 +821,8 @@ footer.site{padding:0!important}
         <label>How can we help?<textarea name="msg" placeholder="Tell us a little about what you are looking for"></textarea></label>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn btn-primary" type="submit" style="justify-self:start">Send message</button>
-        <div class="ok" id="ok" role="status">Thank you. We will be in touch soon.</div>
-        <div class="ok err" id="err" role="alert">Sorry, the message could not be sent. Please email <a href="mailto:partnerships@potcal.com">partnerships@potcal.com</a> instead.</div>
+        <div class="ok" id="ok" role="status" hidden>Thank you. We will be in touch soon.</div>
+        <div class="ok err" id="err" role="alert" hidden>Sorry, the message could not be sent. Please email <a href="mailto:partnerships@potcal.com">partnerships@potcal.com</a> instead.</div>
       </form>
     </div>
   </div>
@@ -859,17 +859,17 @@ footer.site{padding:0!important}
   // contact form: sent by FormSubmit.co (a free third-party form service) to partnerships@potcal.com
   document.getElementById('contactForm').addEventListener('submit',function(e){
     e.preventDefault();var f=e.target,ok=true,okEl=document.getElementById('ok'),errEl=document.getElementById('err');
-    okEl.classList.remove('show');errEl.classList.remove('show');
+    okEl.classList.remove('show');errEl.classList.remove('show');okEl.hidden=true;errEl.hidden=true;
     ['name','email'].forEach(function(n){var el=f.elements[n];var bad=!el.value.trim()||(n==='email'&&!/^\S+@\S+\.\S+$/.test(el.value));el.setAttribute('aria-invalid',bad);if(bad)ok=false});
     if(!ok)return;
-    if(f.elements['website'].value){okEl.classList.add('show');return}
+    if(f.elements['website'].value){okEl.hidden=false;okEl.classList.add('show');return}
     var btn=f.querySelector('button[type=submit]');btn.disabled=true;
     var d={_subject:'POTCAL.ai website enquiry from '+f.elements['name'].value,_template:'table',_captcha:'false',
       'I am a':f.elements['role'].value,'Name':f.elements['name'].value,'Organisation':f.elements['org'].value,'Email':f.elements['email'].value,'Mobile':f.elements['phone'].value,'Message':f.elements['msg'].value};
     fetch('https://formsubmit.co/ajax/partnerships@potcal.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json()})
-      .then(function(j){if(j&&(j.success===true||j.success==='true')){okEl.classList.add('show');f.reset()}else throw 0})
-      .catch(function(){errEl.classList.add('show')})
+      .then(function(j){if(j&&(j.success===true||j.success==='true')){okEl.hidden=false;okEl.classList.add('show');f.reset()}else throw 0})
+      .catch(function(){errEl.hidden=false;errEl.classList.add('show')})
       .then(function(){btn.disabled=false});
   });
 })();
